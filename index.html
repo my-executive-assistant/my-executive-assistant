@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#09251e" />
+  <title>My Executive Assistant</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">EA</div>
+        <div><strong>MY EXECUTIVE</strong><span>ASSISTANT</span></div>
+      </div>
+      <div class="profile-card">
+        <div class="avatar">ME</div>
+        <div><strong id="profileName">My Workspace</strong><small>Personal administration</small></div>
+      </div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-view="dashboard"><span>▦</span><b data-en="Dashboard" data-ta="முகப்பு">Dashboard</b></button>
+        <button class="nav-item" data-view="appointments"><span>▣</span><b data-en="Appointments" data-ta="சந்திப்புகள்">Appointments</b></button>
+        <button class="nav-item" data-view="tasks"><span>☑</span><b data-en="Pending works" data-ta="நிலுவைப் பணிகள்">Pending works</b></button>
+        <button class="nav-item" data-view="calls"><span>☎</span><b data-en="Call reminders" data-ta="அழைப்பு நினைவூட்டல்கள்">Call reminders</b></button>
+        <button class="nav-item" data-view="followups"><span>↻</span><b data-en="Follow-ups" data-ta="தொடர் நடவடிக்கைகள்">Follow-ups</b></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="offline-pill"><i></i><span data-en="Offline-first storage" data-ta="ஆஃப்லைன் சேமிப்பு">Offline-first storage</span></div>
+        <small>Version 1.0 · Private workspace</small>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu icon-btn" id="menuBtn" aria-label="Menu">☰</button>
+        <div class="page-heading"><span id="eyebrow">YOUR WORKSPACE</span><h1 id="pageTitle">Good day. Here's your overview.</h1></div>
+        <div class="top-actions">
+          <button class="icon-btn" id="langBtn" title="Switch language">த / EN</button>
+          <button class="icon-btn" id="themeBtn" title="Switch theme">☾</button>
+          <button class="primary-btn" id="quickAdd">＋ <span data-en="Add new" data-ta="புதிய பதிவு">Add new</span></button>
+        </div>
+      </header>
+
+      <section class="view active" id="dashboardView">
+        <div class="welcome-banner">
+          <div><span class="overline" data-en="YOUR DAY, UNDER CONTROL" data-ta="உங்கள் நாள், உங்கள் கட்டுப்பாட்டில்">YOUR DAY, UNDER CONTROL</span>
+          <h2 data-en="Plan clearly. Follow through." data-ta="திட்டமிடுங்கள். செயல்படுத்துங்கள்.">Plan clearly. Follow through.</h2>
+          <p data-en="Keep every meeting, call and responsibility in one place." data-ta="ஒவ்வொரு சந்திப்பு, அழைப்பு மற்றும் பொறுப்பையும் ஒரே இடத்தில் நிர்வகியுங்கள்.">Keep every meeting, call and responsibility in one place.</p></div>
+          <div class="banner-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="calendar-art">✦<small>EXECUTIVE<br>PLANNER</small></div></div>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-icon green">▣</div><span data-en="Today's appointments" data-ta="இன்றைய சந்திப்புகள்">Today's appointments</span><strong id="todayCount">0</strong><small data-en="Scheduled for today" data-ta="இன்றைக்கு திட்டமிடப்பட்டது">Scheduled for today</small></article>
+          <article class="stat-card"><div class="stat-icon gold">☑</div><span data-en="Pending works" data-ta="நிலுவைப் பணிகள்">Pending works</span><strong id="pendingCount">0</strong><small data-en="Need your attention" data-ta="உங்கள் கவனம் தேவை">Need your attention</small></article>
+          <article class="stat-card"><div class="stat-icon blue">☎</div><span data-en="Calls to make" data-ta="செய்ய வேண்டிய அழைப்புகள்">Calls to make</span><strong id="callsCount">0</strong><small data-en="Waiting for follow-up" data-ta="தொடர்பு கொள்ள வேண்டியவை">Waiting for follow-up</small></article>
+          <article class="stat-card"><div class="stat-icon violet">↻</div><span data-en="Follow-ups" data-ta="தொடர் நடவடிக்கைகள்">Follow-ups</span><strong id="followCount">0</strong><small data-en="Keep them moving" data-ta="தொடர்ந்து கவனிக்கவும்">Keep them moving</small></article>
+        </div>
+        <div class="content-grid">
+          <section class="panel">
+            <div class="panel-head"><div><span class="section-kicker" data-en="YOUR SCHEDULE" data-ta="உங்கள் அட்டவணை">YOUR SCHEDULE</span><h3 data-en="Upcoming appointments" data-ta="வரவிருக்கும் சந்திப்புகள்">Upcoming appointments</h3></div><button class="text-btn" data-goto="appointments" data-en="View all →" data-ta="அனைத்தும் →">View all →</button></div>
+            <div id="upcomingList" class="record-list empty-state">No appointments yet. Add your first appointment.</div>
+          </section>
+          <section class="panel focus-panel">
+            <div class="panel-head"><div><span class="section-kicker" data-en="STAY FOCUSED" data-ta="கவனம் செலுத்துங்கள்">STAY FOCUSED</span><h3 data-en="Priority works" data-ta="முக்கியப் பணிகள்">Priority works</h3></div><span class="mini-badge">TODAY</span></div>
+            <div id="priorityList" class="record-list empty-state">Your priority list is clear.</div>
+            <button class="outline-btn full" data-goto="tasks" data-en="Manage pending works" data-ta="நிலுவைப் பணிகளை நிர்வகி">Manage pending works</button>
+          </section>
+        </div>
+        <div class="bottom-note"><span>✦</span><div><strong data-en="A clear plan creates a calmer day." data-ta="தெளிவான திட்டம் நிம்மதியான நாளை உருவாக்கும்.">A clear plan creates a calmer day.</strong><small data-en="Your information is saved on this device." data-ta="உங்கள் தகவல்கள் இந்த சாதனத்தில் சேமிக்கப்படுகின்றன.">Your information is saved on this device.</small></div></div>
+      </section>
+
+      <section class="view" id="appointmentsView">
+        <div class="view-toolbar"><div><span class="section-kicker">PLANNER</span><h2 data-en="Appointments & meetings" data-ta="சந்திப்புகள் மற்றும் கூட்டங்கள்">Appointments & meetings</h2><p data-en="Your schedule, organized by date and time." data-ta="தேதி மற்றும் நேரப்படி உங்கள் அட்டவணை.">Your schedule, organized by date and time.</p></div><div class="toolbar-actions"><button class="outline-btn" id="exportPdf">⇩ <span data-en="Monthly PDF" data-ta="மாத PDF">Monthly PDF</span></button><button class="primary-btn" id="addAppointment">＋ <span data-en="Add appointment" data-ta="சந்திப்பு சேர்">Add appointment</span></button></div></div>
+        <div class="filter-row"><input id="appointmentSearch" class="search-input" placeholder="Search title, person or location..." /><input id="monthFilter" type="month" class="filter-input" /></div>
+        <div id="appointmentsList" class="records-grid"></div>
+      </section>
+
+      <section class="view" id="tasksView">
+        <div class="view-toolbar"><div><span class="section-kicker">ACTION TRACKER</span><h2 data-en="Pending works" data-ta="நிலுவைப் பணிகள்">Pending works</h2><p data-en="Track responsibilities, deadlines and priorities." data-ta="பொறுப்புகள், கடைசி தேதிகள் மற்றும் முக்கியத்துவத்தை கண்காணிக்கவும்.">Track responsibilities, deadlines and priorities.</p></div><button class="primary-btn" id="addTask">＋ <span data-en="Add work" data-ta="வேலை சேர்">Add work</span></button></div>
+        <div id="tasksList" class="records-grid"></div>
+      </section>
+
+      <section class="view" id="callsView">
+        <div class="view-toolbar"><div><span class="section-kicker">CALL LIST</span><h2 data-en="Call reminders" data-ta="அழைப்பு நினைவூட்டல்கள்">Call reminders</h2><p data-en="Remember who to call and why." data-ta="யாருக்கு, எதற்காக அழைக்க வேண்டும் என்பதை நினைவில் வையுங்கள்.">Remember who to call and why.</p></div><button class="primary-btn" id="addCall">＋ <span data-en="Add call" data-ta="அழைப்பு சேர்">Add call</span></button></div>
+        <div id="callsList" class="records-grid"></div>
+      </section>
+
+      <section class="view" id="followupsView">
+        <div class="view-toolbar"><div><span class="section-kicker">KEEP THINGS MOVING</span><h2 data-en="Follow-ups" data-ta="தொடர் நடவடிக்கைகள்">Follow-ups</h2><p data-en="Track promises, updates and pending responses." data-ta="வாக்குறுதிகள், தகவல்கள் மற்றும் பதில்களை கண்காணிக்கவும்.">Track promises, updates and pending responses.</p></div><button class="primary-btn" id="addFollow">＋ <span data-en="Add follow-up" data-ta="தொடர் நடவடிக்கை சேர்">Add follow-up</span></button></div>
+        <div id="followupsList" class="records-grid"></div>
+      </section>
+
+      <footer class="footer"><span>MY EXECUTIVE ASSISTANT</span><span>Private · Offline-first · Your data stays on this device</span></footer>
+    </main>
+  </div>
+
+  <dialog id="recordDialog" class="record-dialog">
+    <form method="dialog" id="recordForm">
+      <div class="dialog-head"><div><span class="section-kicker" id="dialogKicker">NEW RECORD</span><h2 id="dialogTitle">Add appointment</h2></div><button type="button" class="close-btn" id="closeDialog">×</button></div>
+      <div id="dialogFields" class="form-grid"></div>
+      <div class="dialog-actions"><button type="button" class="outline-btn" id="cancelDialog">Cancel</button><button type="submit" class="primary-btn">Save record</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

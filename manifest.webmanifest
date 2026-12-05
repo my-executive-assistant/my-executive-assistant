@@ -1,0 +1,9 @@
+{
+  "name": "My Executive Assistant",
+  "short_name": "Executive Assistant",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#09251e",
+  "theme_color": "#09251e",
+  "description": "Offline-first personal administration assistant"
+}
